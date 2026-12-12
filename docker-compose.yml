@@ -39,13 +39,14 @@ services:
     container_name: cc-renew
     user: root
     pid: "service:nginx"
+    restart: unless-stopped
     depends_on:
       - nginx
+    entrypoint: ["/bin/sh", "/renew.sh"]
     volumes:
       - ./certs:/certs
-    command: ["step", "ca", "renew", "/certs/site.crt", "/certs/site.key",
-              "--ca-url", "https://cc-step-ca:9000", "--root", "/certs/root_ca.crt",
-              "--daemon", "--force", "--exec", "kill -HUP 1"]
+      - ./renew/renew.sh:/renew.sh:ro
+      - ./ca/data/secrets/provisioner_password:/secrets/provisioner_password:ro
     networks:
       - cc-net
 
