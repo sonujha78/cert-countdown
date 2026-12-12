@@ -1,0 +1,10 @@
+modules:
+  tls_probe:
+    prober: http
+    timeout: 5s
+    http:
+      method: GET
+      fail_if_not_ssl: true
+      tls_config:
+        ca_file: /certs/root_ca.crt
+        server_name: localhost

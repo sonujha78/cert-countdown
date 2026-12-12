@@ -1,0 +1,6 @@
+route:
+  receiver: lab
+  group_wait: 5s
+  group_interval: 30s
+receivers:
+  - name: lab

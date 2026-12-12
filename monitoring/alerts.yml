@@ -1,0 +1,17 @@
+groups:
+  - name: cert-alerts
+    rules:
+      - alert: CertExpiringSoon
+        expr: probe_ssl_earliest_cert_expiry - time() < 90
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Certificate on {{ $labels.instance }} expires in under 90s (renewal stalled?)"
+      - alert: CertProbeFailing
+        expr: probe_success == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "TLS probe failing for {{ $labels.instance }} (expired cert, bad chain or server down)"
