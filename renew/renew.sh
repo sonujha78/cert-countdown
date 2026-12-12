@@ -14,6 +14,7 @@ while true; do
         --provisioner admin --provisioner-password-file /secrets/provisioner_password \
         --not-after 5m --force >/dev/null 2>&1 && echo "$(date -u +%T) re-issued"
     fi
+    chmod 644 "$CRT"
     kill -HUP 1 && echo "$(date -u +%T) nginx reloaded"
   fi
   sleep 20
