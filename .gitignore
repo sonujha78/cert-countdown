@@ -1,0 +1,5 @@
+certs/
+ca/data/
+*.key
+*.pem
+.env
