@@ -34,6 +34,21 @@ services:
     networks:
       - cc-net
 
+  renew:
+    image: smallstep/step-cli:latest
+    container_name: cc-renew
+    user: root
+    pid: "service:nginx"
+    depends_on:
+      - nginx
+    volumes:
+      - ./certs:/certs
+    command: ["step", "ca", "renew", "/certs/site.crt", "/certs/site.key",
+              "--ca-url", "https://cc-step-ca:9000", "--root", "/certs/root_ca.crt",
+              "--daemon", "--force", "--exec", "kill -HUP 1"]
+    networks:
+      - cc-net
+
 networks:
   cc-net:
     name: cc-net
